@@ -1,4 +1,4 @@
-variable "region" {
+variable "aws_region" {
   type    = string
   default = "eu-central-1"
 }
@@ -51,4 +51,14 @@ variable "maximum_size" {
 variable "desired_size" {
   type    = number
   default = 1
+}
+
+variable "mysql_root_password" {
+  type      = string
+  sensitive = true
+}
+
+variable "mysql_password" {
+  type      = string
+  sensitive = true
 }

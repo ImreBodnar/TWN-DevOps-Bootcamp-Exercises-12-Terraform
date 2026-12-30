@@ -3,7 +3,7 @@ module "twn-e12-eks" {
   version = "21.30.2"
 
   name               = var.cluster_name
-  kubernetes_version = "1.34"
+  kubernetes_version = "1.36"
 
   vpc_id     = module.twn-e12-vpc.vpc_id
   subnet_ids = module.twn-e12-vpc.private_subnets
@@ -49,7 +49,7 @@ module "twn-e12-eks" {
   fargate_profiles = {
     profile = {
       name      = "twn-e12-fargate-profile"
-      selectors = [{ namespace = "twn-e12" }]
+      selectors = [{ namespace = "twn-e12-fargate" }]
     }
   }
 
