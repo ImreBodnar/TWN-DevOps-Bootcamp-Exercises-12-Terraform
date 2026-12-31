@@ -364,8 +364,27 @@ eksctl get fargateprofile --cluster twn-e12-eks-cluster
 **To destroy the entire cluster with its all component I used these steps:**
 
 ```bash
-terraform destroy -target=helm_release.mysql
-kubectl delete pvc --all -n mysql
-kubectl get pv        # to check the MySQL volumes are gone
+terraform destroy -target=helm_release.mysql --auto-approve
+kubectl delete pvc --all -n mysql # To make sure all the PVCs and PVs are deleted.
 terraform destroy --auto-approve
 ```
+
+## Exercise 2
+
+**Firstly I created a new S3 bucket named `twn-e12-tf-bucket` in AWS Console.**
+
+![The new s3 bucket.](Exercise-2-The-New-S3-Bucket.jpg)
+
+**Secondly I added a definition for backend for S3 to the start of the `VPC.tf`:**
+
+```hcl
+terraform {
+  backend "s3" {
+    bucket = "twn-e12-tf-bucket"
+    key    = "twn-e12/state.tfstate"
+    region = "eu-north-1"
+  }
+}
+```
+
+**After that I had to rerun again `init` and `apply` commands for this change.**

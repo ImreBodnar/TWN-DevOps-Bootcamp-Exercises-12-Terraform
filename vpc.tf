@@ -1,3 +1,11 @@
+terraform {
+  backend "s3" {
+    bucket = "twn-e12-tf-bucket"
+    key    = "twn-e12/state.tfstate"
+    region = "eu-north-1"
+  }
+}
+
 provider "aws" {
   region = var.aws_region
 }
